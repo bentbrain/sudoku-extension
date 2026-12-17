@@ -36,6 +36,7 @@ test("built extension includes the popup and a standalone content script", () =>
   assert.equal(manifest.manifest_version, 3);
   assert.ok(existsSync(`dist/${manifest.action.default_popup}`));
   assert.deepEqual(manifest.host_permissions, ["https://sudokupad.app/*"]);
+  assert.ok(!(manifest.permissions ?? []).includes("tabs"));
   assert.ok(!/\bimport\s/.test(contentScript));
 });
 

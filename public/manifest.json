@@ -7,7 +7,6 @@
     "default_popup": "popup.html",
     "default_title": "NYT Sudoku Progress"
   },
-  "permissions": ["tabs"],
   "host_permissions": ["https://sudokupad.app/*"],
   "content_scripts": [
     {
