@@ -16,7 +16,7 @@ played through SudokuPad.
 - Shows the last 90 days of Easy, Medium, and Hard puzzles
 - Distinguishes completed, started, and untouched games
 - Hides days where every puzzle is complete
-- Filters the list by date and difficulty
+- Filters the list by date text (`YYYY-MM-DD`) and difficulty
 - Opens any puzzle directly in SudokuPad
 - Refreshes progress without reloading the extension
 - Keeps all progress data in the browser
@@ -36,6 +36,7 @@ Requirements:
 
 - Chrome or another Chromium browser with Manifest V3 support
 - [Bun](https://bun.sh/)
+- [Node.js](https://nodejs.org/) 24 or later, to run the tests
 
 Build the extension:
 
@@ -61,15 +62,29 @@ Rebuild and reload the unpacked extension after making source changes.
 bun run dev
 ```
 
-The Vite development server is useful for iterating on the popup UI. Browser
-extension APIs are available only when the built extension is loaded in a
-Chromium browser.
+The Vite development server serves the popup at
+`http://127.0.0.1:5173/popup.html` for iterating on the UI. Browser extension
+APIs are available only when the built extension is loaded in a Chromium
+browser, so the popup cannot read SudokuPad progress from the development
+server.
 
-Create a production build with:
+Create a production build in `dist` with:
 
 ```sh
 bun run build
 ```
+
+## Checks
+
+```sh
+bun run knip    # report unused files, exports and dependencies
+bun run build   # type-check and build the extension
+bun run test    # run the Node test suite
+```
+
+Run `bun run build` before `bun run test`: the extension tests load the built
+manifest and content script from `dist`. CI runs `bun install --frozen-lockfile`
+and these three commands on every pull request and on pushes to `main`.
 
 ## How it works
 
@@ -93,10 +108,14 @@ fills in missing puzzles for a rolling 90-day window.
 
 ```text
 public/manifest.json    Chrome extension manifest
+popup.html              Popup entry page
+src/App.tsx             Popup interface
 src/content.ts          Reads SudokuPad progress from local storage
 src/chrome.ts           Popup-to-tab messaging adapter
 src/storage-parser.ts   Normalizes progress and completion records
-src/App.tsx             Popup interface
+src/types.ts            Shared progress types
+src/components/ui/      Popup UI components
+tests/                  Node test suite
 ```
 
 ## Disclaimer
