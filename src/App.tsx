@@ -58,7 +58,7 @@ function DifficultyLink({
     <a
       aria-label={label}
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded px-2 text-xs font-medium transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400",
+        "inline-flex h-7 items-center gap-1.5 rounded px-2 text-xs font-medium transition-colors hover:bg-zinc-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400",
         status === "completed" && "text-zinc-400",
         status === "started" && "text-amber-700",
         status === "not-started" && "text-zinc-950",
@@ -180,7 +180,7 @@ function App() {
           </Button>
         </div>
         <input
-          className="mt-3 h-8 w-full rounded border border-zinc-200 px-2 text-sm outline-none placeholder:text-zinc-400 focus:border-zinc-400"
+          className="mt-3 h-8 w-full rounded border border-zinc-200 px-2 text-sm outline-hidden placeholder:text-zinc-400 focus:border-zinc-400"
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Filter date"
           value={query}
