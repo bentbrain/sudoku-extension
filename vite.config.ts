@@ -6,10 +6,10 @@ export default defineConfig({
   plugins: [react()],
   build: {
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
-        popup: resolve(__dirname, "popup.html"),
-        content: resolve(__dirname, "src/content.ts"),
+        popup: resolve(import.meta.dirname, "popup.html"),
+        content: resolve(import.meta.dirname, "src/content.ts"),
       },
       output: {
         entryFileNames: (chunk) =>
